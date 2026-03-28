@@ -1,0 +1,29 @@
+# Mailing Import Service
+
+Сервис для импорта рассылок из XLSX файла
+
+---
+
+## Функциональность
+
+- импорт данных из `.xlsx` файла
+- валидация структуры файла и данных
+- защита от повторного импорта (`external_id` уникален)
+- обработка ошибок на уровне строки (не останавливает весь импорт)
+- эмуляция отправки писем (лог + задержка)
+- хранение статуса отправки (`pending`, `sent`, `failed`)
+- сбор статистики выполнения
+- покрытие ключевых сценариев тестами
+
+---
+
+## Запуск проекта
+
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+python manage.py migrate
+python manage.py runserver
+
+python manage.py import_mailings path/to/file.xlsx
